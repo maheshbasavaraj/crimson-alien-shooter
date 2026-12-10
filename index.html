@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crimson Alien Shooter — no shop, perks only</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800" tabindex="0" aria-label="Crimson Alien Shooter game canvas"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-row">
+      <div class="hud-box hp-box">
+        <div class="label">HP <span id="hp-text">100/100</span></div>
+        <div class="bar"><div id="hp-fill"></div><div id="shield-fill"></div></div>
+      </div>
+      <div class="hud-box">
+        <div class="label">LEVEL <span id="level-text">1</span></div>
+        <div id="quota-text">Kills 0/18</div>
+      </div>
+      <div class="hud-box weapon-box">
+        <div id="weapon-name">Pistol</div>
+        <div id="ammo-text">∞</div>
+        <div id="weapon-keys">1 Pistol · 2 SMG · 3 Shotgun · 4 Rifle · 5 Plasma · 6 Railgun</div>
+      </div>
+      <div class="hud-box">
+        <div class="label">SCORE <span id="score-text">0</span></div>
+        <div id="dash-text">DASH ready</div>
+      </div>
+    </div>
+    <div id="perk-banner" hidden></div>
+    <div id="objective"></div>
+    <div id="boss-bar" hidden><div id="boss-fill"></div><span id="boss-name">HIVE TYRANT</span></div>
+  </div>
+
+  <section id="menu-overlay" class="overlay">
+    <h1>CRIMSON<br><span>ALIEN SHOOTER</span></h1>
+    <p class="tag">Top-down arena shooter. <b>No shop. No buying weapons.</b><br>
+    Weapons drop from aliens. Clear a level, then pick <b>1 of 4 perks</b> —
+    it lasts for the next level only, then expires.</p>
+    <div class="controls">
+      <div><kbd>WASD</kbd> move</div><div><kbd>Mouse</kbd> aim · <kbd>Hold LMB</kbd> fire</div>
+      <div><kbd>Shift</kbd>/<kbd>Space</kbd> dash</div><div><kbd>1–6</kbd>/<kbd>Q</kbd>/<kbd>Wheel</kbd> weapon</div>
+      <div><kbd>P</kbd> pause</div><div><kbd>M</kbd> mute</div>
+    </div>
+    <button id="start-btn" type="button">▶ START MISSION</button>
+    <p class="hint">Reach the glowing portal after the kill quota. Boss every 3rd level.</p>
+  </section>
+
+  <section id="perk-panel" hidden role="dialog" aria-label="Choose a perk">
+    <h2>LEVEL CLEARED</h2>
+    <p id="perk-prompt">Choose 1 perk for the next level. It expires after that level.</p>
+    <div id="perk-grid"></div>
+    <p class="hint">Press <kbd>1</kbd>–<kbd>4</kbd>, use <kbd>←</kbd><kbd>→</kbd> + <kbd>Enter</kbd>, or click a card.</p>
+  </section>
+
+  <section id="end-panel" hidden>
+    <h2 id="end-title">MISSION FAILED</h2>
+    <p id="end-stats"></p>
+    <button id="again-btn" type="button">↻ PLAY AGAIN</button>
+  </section>
+
+  <div id="toast" hidden></div>
+  <button id="mute-btn" type="button" title="Mute (M)">♪</button>
+</div>
+
+<script src="perks.js"></script>
+<script src="sprites.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
