@@ -22,6 +22,13 @@
 - `index.html` / `style.css` — menu, HUD, perk cards (keys 1-4 + click + arrows).
 - `test.js` — headless logic tests (Tier A).
 
-## Verification (run 2026-12-10)
+## Verification (run 2026-12-12)
 - `node --check` on `audio.js`, `game.js`, `perks.js`, `sprites.js`, `test.js`: all OK.
 - `node test.js`: 56 passed, 0 failed.
+- Headless Chrome E2E (`http://127.0.0.1:8091/`): menu -> start -> level 1 enemies spawn -> portal clear -> 4-card perk picker -> key `1` activates perk for level 2 -> level 2 clear expires perk (`perkActive === null`) -> key `2` starts level 3 boss (`HIVE TYRANT` bar visible) -> death -> game over -> restart resets to level 1 cleanly. 0 JS errors.
+
+## Re-verification (run 2026-12-16)
+- `node --check` on `audio.js`, `game.js`, `perks.js`, `sprites.js`, `test.js`: all OK.
+- `node test.js`: 56 passed, 0 failed.
+- Headless Chrome (`http://127.0.0.1:8137/`): live combat played with real input — synthetic mouse aim/fire + WASD strafe killed aliens (score 0 -> 150, kills 2), player took damage 100 -> 92 -> 58 -> 0, `mode` reached `over`. Restart (`PLAY AGAIN`) reset HP 100 / level 1. Portal clear -> 4-card picker (crit/dash/hp/magnet) -> real key `1` -> level 2 with `perkActive='crit'` and banner shown. Level 2 clear -> `perkActive === null` (perk expired) -> key `2` -> level 3 boss, `HIVE TYRANT · 1296 HP` bar visible, Toughness applied (`130/130`). 0 JS errors throughout.
+- Note: headless tabs start `visibilityState: hidden`, which pauses `requestAnimationFrame`; call `Page.bringToFront` before asserting on gameplay.
